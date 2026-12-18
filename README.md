@@ -3,7 +3,7 @@
 **Event-driven AI triage service with multi-LLM routing, deterministic PII redaction, prompt-injection guardrails, Human-in-the-Loop (HITL) approvals, golden evals, and AWI v1 trace export.**
 
 <p align="center">
-  <img src="docs/assets/demo.gif" alt="OpsPilot Live Demo Walkthrough" width="100%">
+  <img src="docs/assets/opspilot-demo.gif" alt="OpsPilot Live Demo Walkthrough" width="100%">
 </p>
 
 > Watch HD video: [`docs/assets/demo.mp4`](docs/assets/demo.mp4)
@@ -12,7 +12,7 @@
 
 | Incident Queue, PII Redaction & HITL Gate | 15-Case Golden Eval Scorecard |
 | --- | --- |
-| ![Control Plane](docs/assets/control-plane.png) | ![Eval Scorecard](docs/assets/eval-scorecard.png) |
+| ![Control Plane](docs/assets/opspilot-control-plane.png) | ![Eval Scorecard](docs/assets/opspilot-evals.png) |
 
 ---
 
