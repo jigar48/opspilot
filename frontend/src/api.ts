@@ -57,4 +57,5 @@ export const api = {
   runEvals: () => request<EvalReport>('/api/evals/run', { method: 'POST' }),
   latestEvals: () => request<EvalReport>('/api/evals/latest'),
   listRunbooks: () => request<RunbookDoc[]>('/api/runbooks'),
+  resetDemo: () => request<{ status: string; seeded_runs: number }>('/api/demo/reset', { method: 'POST' }),
 };

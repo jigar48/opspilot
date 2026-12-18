@@ -106,6 +106,7 @@ export default function App() {
   const [runbooks, setRunbooks] = useState<RunbookDoc[]>([]);
   const [busy, setBusy] = useState(false);
   const [banner, setBanner] = useState<string | null>(null);
+  const [showGuide, setShowGuide] = useState(true);
   const [reviewComment, setReviewComment] = useState('');
 
   const [customTitle, setCustomTitle] = useState('');
@@ -249,6 +250,25 @@ export default function App() {
     }
   };
 
+  const handleResetDemo = async () => {
+    setBusy(true);
+    try {
+      const res = await api.resetDemo();
+      setSelectedRun(null);
+      const [r, latestEval] = await Promise.all([api.listRuns(statusFilter || undefined), api.latestEvals()]);
+      setRuns(r);
+      if (latestEval.total_cases) setEvalReport(latestEval);
+      if (r.length > 0) {
+        const first = await api.getRun(r[0].id);
+        setSelectedRun(first);
+      }
+      setBanner(`Demo reset: seeded ${res.seeded_runs} showcase scenarios + 15-case eval scorecard`);
+      await refreshAll();
+    } finally {
+      setBusy(false);
+    }
+  };
+
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100">
       {/* Header */}
@@ -279,6 +299,14 @@ export default function App() {
               Run 15-Case Evals
             </button>
             <button
+              onClick={() => void handleResetDemo()}
+              disabled={busy}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800 px-3 py-1.5 text-xs text-slate-200 hover:bg-slate-700 disabled:opacity-50"
+            >
+              <RotateCcw className="h-3.5 w-3.5 text-amber-300" />
+              Reset Demo
+            </button>
+            <button
               onClick={() => void refreshAll()}
               className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800 px-3 py-1.5 text-xs text-slate-200 hover:bg-slate-700"
             >
@@ -290,6 +318,37 @@ export default function App() {
       </header>
 
       <main className="mx-auto max-w-7xl space-y-6 px-6 py-6">
+        {showGuide && (
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-xs text-emerald-100">
+            <div className="space-y-1">
+              <div className="font-semibold text-emerald-300">
+                Interactive Live Demo — 4 Showcase Incidents Pre-Loaded
+              </div>
+              <p className="text-emerald-100/80">
+                Inspect the pre-seeded runs below: test <strong>HITL Approval</strong> on Checkout 502 (PII masked),
+                see <strong>Injection Blocking</strong>, inspect the <strong>429 Fallback Trace</strong>, replay the{' '}
+                <strong>DLQ Crash</strong>, or open <strong>Eval Scorecard</strong>.
+              </p>
+            </div>
+            <div className="flex items-center gap-2">
+              <a
+                href="/docs"
+                target="_blank"
+                rel="noreferrer"
+                className="rounded-md border border-emerald-400/40 bg-emerald-500/20 px-2.5 py-1 text-[11px] font-medium text-emerald-200 hover:bg-emerald-500/30"
+              >
+                API Docs (/docs)
+              </a>
+              <button
+                onClick={() => setShowGuide(false)}
+                className="text-[11px] text-emerald-300 hover:text-white"
+              >
+                Hide
+              </button>
+            </div>
+          </div>
+        )}
+
         {banner && (
           <div className="flex items-center justify-between rounded-lg border border-indigo-500/30 bg-indigo-500/10 px-4 py-2.5 text-xs text-indigo-200">
             <span>{banner}</span>

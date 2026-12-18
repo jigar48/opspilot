@@ -70,6 +70,14 @@ Open the Control Plane UI at `http://localhost:5173`.
 docker compose up --build
 ```
 
+### 4. One-Click Live Demo Deploy (Single Container — Free Tier Ready)
+
+The root [`Dockerfile`](Dockerfile) packages both the React SPA and FastAPI backend into a single service with pre-seeded showcase incidents and the 15-case Eval Scorecard ready on boot (`OPSPILOT_SEED_DEMO=true`, `OPSPILOT_LLM_MODE=mock`):
+
+- **Render (Free Tier):** Connect `jigar48/opspilot` in Render → *New Blueprint Instance* (auto-reads `render.yaml`) → deploys live at `https://opspilot-demo.onrender.com`.
+- **Fly.io:** `fly launch --no-deploy && fly deploy` (uses `fly.toml`).
+- **Single local container / server:** Build `frontend` (`npm run build`), then start `uvicorn app.main:app --port 8000` — FastAPI serves both the UI on `/` and the API on `/api/*` + `/docs`.
+
 ---
 
 ## Verification & Golden Evaluation Suite

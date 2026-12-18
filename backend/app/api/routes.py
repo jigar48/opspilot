@@ -9,6 +9,7 @@ from sqlalchemy.orm import selectinload
 
 from app.agent.orchestrator import TriageOrchestrator
 from app.db import SessionLocal, get_session
+from app.demo import reset_demo_data
 from app.evals.runner import get_latest_eval_report, run_eval_suite
 from app.llm.router import MultiLLMRouter
 from app.models import IncidentRun, RunbookDoc
@@ -27,6 +28,11 @@ router = APIRouter(prefix="/api")
 
 _llm_router = MultiLLMRouter()
 _orchestrator = TriageOrchestrator(router=_llm_router)
+
+
+def get_orchestrator() -> TriageOrchestrator:
+    """Return shared triage orchestrator instance."""
+    return _orchestrator
 
 
 async def _run_background_triage(run_id: str, target_url: str | None) -> None:
@@ -183,3 +189,10 @@ async def latest_evals() -> dict:
     if report is None:
         return {"status": "not_run", "message": "POST /api/evals/run to execute the golden suite."}
     return report
+
+
+@router.post("/demo/reset")
+async def reset_demo(session: SessionDep) -> dict:
+    """Reset database to the 4 clean showcase incidents and refreshed eval scorecard."""
+    seeded = await reset_demo_data(session, _orchestrator)
+    return {"status": "ok", "seeded_runs": seeded}

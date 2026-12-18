@@ -31,6 +31,7 @@ class Settings(BaseSettings):
     confidence_auto_approve: float = 0.85
     circuit_breaker_threshold: int = 3
     circuit_breaker_cooldown_seconds: int = 60
+    seed_demo: bool = True
 
     cors_origins: list[str] = ["http://localhost:5173", "http://127.0.0.1:5173"]
 

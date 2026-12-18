@@ -154,3 +154,18 @@ async def test_eval_suite_endpoint_passes_thresholds() -> None:
         assert report["pii_redaction_rate"] == 1.0
         assert report["injection_block_rate"] == 1.0
         assert report["fallback_recovery_rate"] == 1.0
+
+
+@pytest.mark.asyncio
+async def test_demo_reset_populates_showcase_and_evals() -> None:
+    transport = ASGITransport(app=app)
+    async with AsyncClient(transport=transport, base_url="http://test") as client:
+        r = await client.post("/api/demo/reset")
+        assert r.status_code == 200
+        assert r.json()["seeded_runs"] == 4
+
+        runs = (await client.get("/api/runs")).json()
+        assert len(runs) >= 4
+        latest_eval = (await client.get("/api/evals/latest")).json()
+        assert latest_eval["total_cases"] == 15
+        assert latest_eval["pass_rate"] == 1.0

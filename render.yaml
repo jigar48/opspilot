@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: opspilot-demo
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: OPSPILOT_ENV
+        value: production
+      - key: OPSPILOT_LLM_MODE
+        value: mock
+      - key: OPSPILOT_SEED_DEMO
+        value: "true"
